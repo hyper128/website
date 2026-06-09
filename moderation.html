@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderation Panel</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, rgba(114, 140, 246, 0.14), transparent 40%),
+                        linear-gradient(180deg, #0f172a 0%, #111827 100%);
+            color: #e5e7eb;
+            font-family: Inter, Arial, sans-serif;
+        }
+        .panel-shell {
+            width: min(720px, calc(100% - 32px));
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            background: rgba(15, 23, 42, 0.92);
+            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.45);
+        }
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+        p {
+            margin: 0 0 24px;
+            color: #cbd5e1;
+        }
+        .moderation-item {
+            margin-bottom: 18px;
+            padding: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 20px;
+            background: rgba(30, 41, 59, 0.9);
+        }
+        .moderation-item h2 {
+            margin: 0 0 10px;
+        }
+        .moderation-item button {
+            margin-top: 12px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 14px;
+            background: #7289da;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .back-link,
+        .logout-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: #9ca3af;
+            text-decoration: none;
+        }
+        .back-link:hover,
+        .logout-link:hover {
+            color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel-shell">
+        <h1>Moderation Panel</h1>
+        <p>Only logged-in staff can access these moderation controls.</p>
+        <div class="moderation-item">
+            <h2>Review Content</h2>
+            <p>This is a placeholder area for moderation actions. In a real site, you would see content review tools here.</p>
+            <button type="button" onclick="alert('Moderation feature placeholder.');">Open Review Tools</button>
+        </div>
+        <div class="moderation-item">
+            <h2>Staff Session</h2>
+            <p>Use the controls below to end the staff session and hide moderation access on the main page.</p>
+            <button id="logoutButton" type="button">Logout Staff Access</button>
+        </div>
+        <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+    <script>
+        if (localStorage.getItem('staffLoggedIn') !== 'true') {
+            window.location.href = 'staff.html';
+        }
+
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.removeItem('staffLoggedIn');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

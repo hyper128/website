@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, rgba(114, 140, 246, 0.14), transparent 40%),
+                        linear-gradient(180deg, #0f172a 0%, #111827 100%);
+            color: #e5e7eb;
+            font-family: Inter, Arial, sans-serif;
+        }
+        .login-shell {
+            width: min(420px, calc(100% - 32px));
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            background: rgba(15, 23, 42, 0.92);
+            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.45);
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(2rem, 4vw, 2.6rem);
+        }
+        p {
+            margin: 0 0 24px;
+            color: #cbd5e1;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #f8fafc;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #7289da 0%, #99aab5 100%);
+            color: #111827;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .message {
+            margin-top: 20px;
+            color: #f8fafc;
+            min-height: 24px;
+        }
+        .message.error {
+            color: #fca5a5;
+        }
+        .message.success {
+            color: #86efac;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: #9ca3af;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-shell">
+        <h1>Staff Login</h1>
+        <p>Enter your staff username and password to continue.</p>
+        <form id="staffLoginForm">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Sign In</button>
+        </form>
+        <div id="loginMessage" class="message"></div>
+        <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+    <script>
+        const VALID_USERNAME = 'staff';
+        const VALID_PASSWORD = 'password123';
+        const form = document.getElementById('staffLoginForm');
+        const message = document.getElementById('loginMessage');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const username = form.username.value.trim();
+            const password = form.password.value;
+
+            if (!username || !password) {
+                message.textContent = 'Username and password are required.';
+                message.className = 'message error';
+                return;
+            }
+
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                localStorage.setItem('staffLoggedIn', 'true');
+                message.textContent = 'Access granted. Redirecting to moderation access...';
+                message.className = 'message success';
+                setTimeout(() => {
+                    window.location.href = 'moderation.html';
+                }, 800);
+            } else {
+                message.textContent = 'Invalid username or password.';
+                message.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>

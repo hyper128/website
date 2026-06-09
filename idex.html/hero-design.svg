@@ -1,0 +1,27 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Hyper's Designs hero image</title>
+  <desc id="desc">A stylized design preview with bright abstract shapes and a logo badge.</desc>
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6f7cf6" />
+      <stop offset="100%" stop-color="#9ab3ff" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff8a5c" />
+      <stop offset="100%" stop-color="#ffde7a" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" rx="40" fill="url(#grad1)" />
+  <circle cx="300" cy="240" r="120" fill="#ffffff" fill-opacity="0.18" />
+  <circle cx="860" cy="200" r="80" fill="#ffffff" fill-opacity="0.22" />
+  <path d="M220 440 C300 340 420 340 520 440 S700 560 820 440" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" opacity="0.8" />
+  <rect x="160" y="120" width="430" height="230" rx="34" fill="#ffffff" fill-opacity="0.22" />
+  <rect x="200" y="160" width="150" height="20" rx="10" fill="#ffffff" opacity="0.9" />
+  <rect x="200" y="200" width="280" height="18" rx="9" fill="#ffffff" opacity="0.72" />
+  <rect x="200" y="240" width="240" height="18" rx="9" fill="#ffffff" opacity="0.72" />
+  <rect x="560" y="340" width="360" height="180" rx="28" fill="url(#grad2)" opacity="0.9" />
+  <text x="580" y="415" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#3a1f00">Custom decals</text>
+  <text x="580" y="470" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#3a1f00" opacity="0.9">Make your brand pop.</text>
+  <circle cx="970" cy="460" r="54" fill="#ffffff" opacity="0.35" />
+  <text x="952" y="475" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#3a1f00">HD</text>
+</svg>
